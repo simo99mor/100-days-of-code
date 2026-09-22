@@ -13,6 +13,7 @@ class Ball(Turtle):
         self.shape("circle")
         self.color("white")
         self.move_speed = STARTING_SPEED
+        self.collisions = 0
 
     def move(self):
         self.penup()
@@ -28,7 +29,8 @@ class Ball(Turtle):
             new_heading = rnd.choice(LEFT_ANGLES)            
             self.setheading(new_heading)  
         self.move()
-        self.move_speed *= 0.99
+        self.move_speed *= 0.99  # every time the ball collides with one of the paddles, the ball moves faster
+        self.collisions += 1
 
     def wall_collision(self):
         self.setheading(360 - self.heading())

@@ -49,14 +49,21 @@ def computer_paddle_r():
         elif ball.ycor() < paddle_r.ycor() - 10:
             paddle_r.go_down(step=COMPUTER_STEP + error)
 
+play_with_computer = int(screen.textinput(
+        title="2 players or 1 player? ",
+        prompt='Type "1" or "2"'
+    ))
+
+
 game_is_on = True
 while game_is_on:
+    screen.listen()
     screen.update()
     ball.move()
     time.sleep(ball.move_speed)
 
-    computer_paddle_l()
-    #computer_paddle_r()
+    if play_with_computer == 1:
+        computer_paddle_l()
 
     # TODO Detect collision between the ball and the paddles
     if ball.distance(paddle_r) < 50 and ball.xcor() > 320 or ball.distance(paddle_l) < 50 and ball.xcor() < -320:
