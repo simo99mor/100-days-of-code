@@ -25,8 +25,8 @@ Snake and Pong were built with Python's [`turtle`](https://docs.python.org/3/lib
 
 | Game | Folder |
 |---|---|
-| Coffee Machine | [`Games/Coffee machine`](Games/Coffe machine%20game/) |
-| Guess the number | [`Games/Guess the number`](Games/Guess the number%20game/) |
+| Coffee Machine | [`Games/Coffee machine`](Games/Coffe%20machine/) |
+| Guess the number | [`Games/Guess the number`](Games/Guess%20the%20number/) |
 | Pong | [`Games/Pong game`](Games/Pong%20game/) |
 | Quiz game | [`Games/Quiz game`](Games/Quiz%20game/) |
 | Snake | [`Games/Snake game`](Games/Snake%20game/) |
@@ -57,7 +57,7 @@ More games are added to the `Games/` folder as the course goes on.
    ```
    git clone https://github.com/<your-username>/100-days-of-code.git
    ```
-2. **Games**: every game folder contains a `main.py` file. To play, run it with Python 2:
+2. **Games**: every game folder contains a `main.py` file. To play, run it with Python 3:
    ```
    cd "Games/Snake game"
    python main.py
