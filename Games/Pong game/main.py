@@ -15,7 +15,9 @@ screen.tracer(0)  # to turn off the animation
 
 paddle_r = Paddle((350,0))
 paddle_l = Paddle((-350,0))
-ball = Ball()
+balls = []
+ball_1 = Ball()
+balls.append(ball_1)
 scoreboard = Scoreboard()
 
 screen.listen()
@@ -54,32 +56,38 @@ play_with_computer = int(screen.textinput(
         prompt='Type "1" or "2"'
     ))
 
+print(balls)
 
 game_is_on = True
 while game_is_on:
     screen.listen()
     screen.update()
-    ball.move()
-    time.sleep(ball.move_speed)
+    for ball in balls:
+        ball.move()
+        time.sleep(ball.move_speed)
 
-    if play_with_computer == 1:
-        computer_paddle_l()
+        if play_with_computer == 1:
+            computer_paddle_l()
 
-    # TODO Detect collision between the ball and the paddles
-    if ball.distance(paddle_r) < 50 and ball.xcor() > 320 or ball.distance(paddle_l) < 50 and ball.xcor() < -320:
-        ball.paddle_collision()
+        # TODO Detect collision between the ball and the paddles
+        if ball.distance(paddle_r) < 50 and ball.xcor() > 320 or ball.distance(paddle_l) < 50 and ball.xcor() < -320:
+            ball.paddle_collision()
 
-    # TODO Detect collision with the wall
-    if ball.position()[1] > 290 or ball.position()[1] < -290:
-        ball.wall_collision()
+        # TODO Detect collision with the wall
+        if ball.position()[1] > 290 or ball.position()[1] < -290:
+            ball.wall_collision()
 
-    # TODO Detect Right paddle misses
-    if ball.xcor() > 390:
-        scoreboard.increase_l_score()
-        ball.reset_position()
+        # TODO Detect Right paddle misses
+        if ball.xcor() > 390:
+            scoreboard.increase_l_score()
+            ball.reset_position()
 
-    if ball.xcor() < -390:
-        scoreboard.increase_r_score()
-        ball.reset_position()
+        if ball.xcor() < -390:
+            scoreboard.increase_r_score()
+            ball.reset_position()
+
+    # if balls[:] % 5 == 0:
+    #     balls.append(Ball())
+    
 
 screen.exitonclick()

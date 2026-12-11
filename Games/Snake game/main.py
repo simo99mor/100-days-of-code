@@ -21,6 +21,7 @@ def initialize_game():
         prompt='Type: "e" for easy, "h" for hard or "v" for veteran'
     )
 
+
     if level_choice and level_choice.lower() == "h":
         delay = 70
     elif level_choice and level_choice.lower() == "v":
@@ -39,13 +40,13 @@ def initialize_game():
     screen.onkey(snake.right, "Right")
 
 
-def game_loop():
-    if not game_is_on:
-        return
+initialize_game()
+while game_is_on:
+    
+    screen.update()
+    screen.ontimer(snake.move(), delay)
 
-    snake.move()
-
-    # Collision with foodR
+    # Collision with food
     if snake.head.distance(food) < 15:
         food.refresh()
         snake.extend()
@@ -56,40 +57,20 @@ def game_loop():
         snake.head.xcor() > 290 or snake.head.xcor() < -300 or
         snake.head.ycor() > 300 or snake.head.ycor() < -290
     ):
-        end_game()
-        return
+        score.reset()
+        snake.reset()
+        if score.current_score == score.high_score:
+            screen.textinput(
+                title="What is you name?",
+                prompt='Type your name'
+            )
+
 
     # Collision with tail
     for segment in snake.segments[1:]:
         if snake.head.distance(segment) < 10:
-            end_game()
-            return
+            score.reset()
+            snake.reset()
 
-    screen.update()
-    screen.ontimer(game_loop, delay)
-
-
-def end_game():
-    global game_is_on
-
-    game_is_on = False
-    score.game_over()
-    screen.update()
-    time.sleep(1)
-    answer = ""
-    answer = screen.textinput(
-        title="Play again?",
-        prompt='Type "y" or "n")'
-    )
-
-    if answer.lower() == "y":
-        screen.clear()
-        initialize_game()
-        game_loop() 
-
-
-# ---- Start game  ----
-initialize_game()
-game_loop()
 
 screen.exitonclick()

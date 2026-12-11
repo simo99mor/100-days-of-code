@@ -7,22 +7,27 @@ class Score(Turtle):
 
     def __init__(self):
         super().__init__()
-        self.hideturtle()
         self.color("white")
         self.penup()
         self.goto(x=0, y=280)
+        self.hideturtle()
         self.current_score = 0
+        self.high_score = 0
         self.show_scoreboard()
 
     def show_scoreboard(self):
-        self.write(f"score = {self.current_score}", align=ALIGN, font=FONT_SCORE)
+        self.clear()
+        self.write(f"Current score: {self.current_score}  High score: {self.high_score} ", align=ALIGN, font=FONT_SCORE)
 
     def increase_score(self):
         self.current_score += 1
-        self.clear()
         self.show_scoreboard()
 
-    def game_over(self):
-        self.goto(0,0)
-        self.write("GAME OVER", align=ALIGN, font = FONT_GAMEOVER)
+    def reset(self):
+        if self.current_score > self.high_score:
+            self.high_score = self.current_score
+            
+        self.current_score = 0
+        self.show_scoreboard()
+        
 
